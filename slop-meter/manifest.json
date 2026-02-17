@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI Slop Meter",
+  "version": "1.0",
+  "description": "Detects and flags low-quality, AI-generated content in Google Search results.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.google.com/*"],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Slop Meter Settings"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.google.com/search*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
